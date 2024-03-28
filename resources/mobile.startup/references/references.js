@@ -80,7 +80,7 @@ function referenceDrawer( props ) {
 								isSmall: true
 							} ).$el,
 							util.parseHTML( '<span>' ).addClass( 'references-drawer__title' ).text( mw.msg( 'mobile-frontend-references-citation' ) ),
-							icons.cancel( 'gray', {
+							icons.cancel( null, {
 								isSmall: true
 							} ).$el
 						] ),
