@@ -280,7 +280,7 @@ class VisualEditorOverlay extends EditorOverlayBase {
 					initialCursorOffset =
 						surface.getView().getSelection().getSelectionBoundingRect().top;
 					// Ensure the surface is tall enough to scroll the cursor into view
-					surface.$element.css( 'min-height', $window.height() + initialCursorOffset - surface.padding.top );
+					surface.$element.css( 'min-height', $window.height() + initialCursorOffset - surface.getPadding().top );
 				}
 				$window.scrollTop( offset );
 			}
