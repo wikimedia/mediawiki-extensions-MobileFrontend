@@ -359,6 +359,15 @@ $specialPageAliases['vi'] = [
 	'MobileLanguages' => [ 'Ngôn_ngữ_di_động' ],
 ];
 
+/** Chinese (中文) */
+$specialPageAliases['zh'] = [
+	'Uploads' => [ 'Uploads' ],
+	'History' => [ 'History' ],
+	'MobileOptions' => [ 'MobileOptions' ],
+	'MobileDiff' => [ 'MobileDiff' ],
+	'MobileLanguages' => [ 'MobileLanguages' ],
+];
+
 /** Simplified Chinese (中文（简体）) */
 $specialPageAliases['zh-hans'] = [
 	'History' => [ '历史' ],
@@ -371,10 +380,10 @@ $specialPageAliases['zh-hans'] = [
 /** Traditional Chinese (中文（繁體）) */
 $specialPageAliases['zh-hant'] = [
 	'History' => [ '歷史' ],
-	'MobileOptions' => [ '行動版選項', '流動版選項' ],
-	'Uploads' => [ '已上傳檔案', '已上載檔案' ],
-	'MobileDiff' => [ '行動版差異', '流動版差異', '手機版差異' ],
-	'MobileLanguages' => [ '行動版語言', '流動版語言', '手機版語言' ],
+	'MobileOptions' => [ '行動版選項' ],
+	'Uploads' => [ '已上傳檔案' ],
+	'MobileDiff' => [ '行動版差異', '手機版差異' ],
+	'MobileLanguages' => [ '行動版語言', '手機版語言' ],
 ];
 
 /** Hong Kong Traditional Chinese (中文（香港）) */
