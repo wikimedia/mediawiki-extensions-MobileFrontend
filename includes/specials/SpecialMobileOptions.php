@@ -68,7 +68,6 @@ class SpecialMobileOptions extends UnlistedSpecialPage {
 		$this->setHeaders();
 		$out->addBodyClasses( 'mw-mf-special-page' );
 		$out->addModuleStyles( [
-			'mobile.special.styles',
 			'mobile.special.codex.styles',
 			'mobile.special.mobileoptions.styles',
 		] );

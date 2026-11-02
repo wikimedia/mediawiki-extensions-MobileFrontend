@@ -170,8 +170,6 @@ my login" for mobile users.
 * Since: Sept 2025
 * Files:
   - /resources/mobile.special.userlogin.scripts.js
-* Folders:
-  - /resources/mobile.special.styles/
 * Contact: [Reader Growth][1]
 * Phabricator: https://phabricator.wikimedia.org/project/view/3707/
 

@@ -29,10 +29,6 @@
 		"maxSize": "0.5KB"
 	},
 	{
-		"resourceModule": "mobile.special.styles",
-		"maxSize": "2.8KB"
-	},
-	{
 		"resourceModule": "mobile.special.mobileoptions.styles",
 		"maxSize": "2.2KB"
 	}

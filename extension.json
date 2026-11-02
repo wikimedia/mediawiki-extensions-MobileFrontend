@@ -384,12 +384,6 @@
 				"parentheses"
 			]
 		},
-		"mobile.special.styles": {
-			"styles": [
-				"resources/mobile.special.styles/common.less",
-				"resources/mobile.special.styles/forms.less"
-			]
-		},
 		"mobile.special.codex.styles": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexStyleOnly": "true",
