@@ -535,7 +535,7 @@ function setupEditor( currentPageHTMLParser, router, readOnly ) {
 		if ( window.history && history.pushState ) {
 			// We're reformatting the action=edit URL into a view URL and
 			// replacing it into the history, and then will fall through to
-			// router.navigate which will move us to the editing URL for the
+			// router.navigateTo which will move us to the editing URL for the
 			// mobile site. We do this because the editor overlay deeply
 			// expects to have been opened on top of an actual page, and e.g.
 			// closing the editor via the X will produce unexpected behavior
@@ -550,7 +550,9 @@ function setupEditor( currentPageHTMLParser, router, readOnly ) {
 		if ( !path ) {
 			const fragment = '#/editor/' + ( urlSection || ( mw.config.get( 'wgAction' ) === 'edit' ? 'all' : '0' ) );
 			util.docReady( () => {
-				router.navigate( fragment );
+				// Setting location.hash before the load event replaces the
+				// history entry, so closing the editor leaves the page (T445633).
+				router.navigateTo( document.title, { path: fragment } );
 			} );
 		}
 	}
