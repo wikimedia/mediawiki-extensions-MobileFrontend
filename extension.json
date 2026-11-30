@@ -143,11 +143,6 @@
 				"resources/mobile.init/toggling.js"
 			]
 		},
-		"mobile.quickFacts.styles": {
-			"styles": [
-				"resources/mobile.quickFacts/quickFacts.less"
-			]
-		},
 		"mobile.codex.styles": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexStyleOnly": true,
@@ -622,11 +617,6 @@
 		"MFShowFirstParagraphBeforeInfobox": {
 			"value": {
 				"base": true
-			}
-		},
-		"MFQuickFacts": {
-			"value": {
-				"base": false
 			}
 		},
 		"MFNamespacesWithLeadParagraphs": {

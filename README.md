@@ -454,18 +454,6 @@ Move first paragraph in articles to before infobox.
 ]
 ```
 
-#### $wgMFQuickFacts
-
-Whether to collapse the lead infobox of an article page into a "Quick facts" section.
-
-* Type: `Array`
-* Default:
-```php
-[
-	"base" => false
-]
-```
-
 #### $wgMFReturnToAppScheme
 
 If set, exiting the visual editor will send the user to a URL with this URL

@@ -14,7 +14,6 @@ use MobileFrontend\Features\FeaturesManager;
 use MobileFrontend\Hooks\HookRunner;
 use MobileFrontend\Transforms\MakeSectionsTransform;
 use MobileFrontend\Transforms\MoveLeadParagraphTransform;
-use MobileFrontend\Transforms\QuickFactsTransform;
 use MobileFrontend\Transforms\RemovableClassesTransform;
 use Wikibase\Client\WikibaseClient;
 use Wikibase\DataModel\Entity\ItemId;
@@ -124,7 +123,6 @@ class ExtMobileFrontend {
 		$leadParagraphEnabled = in_array( $ns, $config->get( 'MFNamespacesWithLeadParagraphs' ) );
 		$showFirstParagraphBeforeInfobox = $leadParagraphEnabled &&
 			$featuresManager->isFeatureAvailableForCurrentUser( 'MFShowFirstParagraphBeforeInfobox' );
-		$quickFactsEnabled = $featuresManager->isFeatureAvailableForCurrentUser( 'MFQuickFacts' );
 
 		$transforms = [];
 		// Remove specified content in content namespaces
@@ -145,24 +143,7 @@ class ExtMobileFrontend {
 			);
 		}
 
-		if ( $quickFactsEnabled ) {
-			// Position matters for legacy parser output. By now MakeSectionsTransform
-			// has split the page into sections and numbered them, so the lead is
-			// there to pull infoboxes out of, and the Quick facts section can be
-			// added without shifting assigned numbers that edit links point at.
-			// Parsoid output is already pre-sectioned and skips that transform.
-			$transforms[] = new QuickFactsTransform(
-				$out->msg( 'mobile-frontend-quick-facts' )->text(),
-				$shouldUseParsoid
-			);
-			// Registering RL modules needs a real OutputPage, but $out only
-			// needs to be an IContextSource otherwise. This guard lets callers
-			// that only need the HTML, such as DiscussionTools' tests, skip
-			// providing one.
-			if ( $out instanceof OutputPage ) {
-				$out->addModuleStyles( 'mobile.quickFacts.styles' );
-			}
-		} elseif ( $showFirstParagraphBeforeInfobox ) {
+		if ( $showFirstParagraphBeforeInfobox ) {
 			$transforms[] = new MoveLeadParagraphTransform( $title, $title->getLatestRevID() );
 		}
 

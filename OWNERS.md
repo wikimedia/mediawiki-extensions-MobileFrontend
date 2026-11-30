@@ -63,7 +63,6 @@ into articles; and modifications to user pages.
 * Folders:
   - /includes/Transforms
   - /resources/mobile.init/
-  - /resources/mobile.quickFacts
   - /resources/mobile.userpage.styles
   - /tests/phpunit/unit/transforms
 * Contact: [Reader Growth][1]
