@@ -58,7 +58,10 @@
 
 	// Read-only source, once it is visible (i.e. past the spinner and anonwarning)
 	&.editor-overlay-readonly.editor-overlay-loaded {
-		background-color: @background-color-neutral-subtle;
+		&,
+		.overlay-content {
+			background-color: @background-color-neutral-subtle;
+		}
 	}
 
 	.anonwarning {
