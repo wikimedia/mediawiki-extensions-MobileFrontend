@@ -43,7 +43,8 @@
 			"ZxxZxxZ",
 			"پسر یاس",
 			"Amiria703",
-			"Dyolf77 (WMF)"
+			"Dyolf77 (WMF)",
+			"LProfo"
 		]
 	},
 	"abusefilter-edit-builder-vars-user-mobile": "اینکه آیا کاربر در حال ویرایش از طریق رابط تلفن همراه است یا خیر ($1)",
@@ -110,7 +111,7 @@
 	"mobile-frontend-editor-loadingtooslow": "سرعت اتصالتان کم است؟",
 	"mobile-frontend-editor-loadbasiceditor": "تغییر به ویرایشگر متنی",
 	"mobile-frontend-editor-toload": "ویرایشگر اکنون بارگیری خواهد شد. اگر پس از چند ثانیه همچنان این پیام را می‌بینید، لطفاً [$1 صفحه را تازه‌سازی کنید].",
-	"mf-expand-sections-description": "گسترش همیشگی بخش‌های صفحه‌های محتوایی به صورت پیش‌فرض.",
+	"mf-expand-sections-description": "گسترش همیشگی بخش‌های صفحه‌های محتوایی به‌صورت پیش‌فرض.",
 	"mf-expand-sections-name": "گسترش همهٔ بخش‌ها",
 	"mf-font-size-name": "متن",
 	"mf-font-size-description": "تنظیم متن برای خوانایی‌پذیری بیشتر.",
