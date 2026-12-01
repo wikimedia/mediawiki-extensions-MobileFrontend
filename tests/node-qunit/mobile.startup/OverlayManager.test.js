@@ -63,11 +63,21 @@ QUnit.module( 'MobileFrontend mobile.startup/OverlayManager', {
 QUnit.test( '#getSingleton (hash present and overlay not managed)', ( assert ) => {
 	const spy = sandbox.spy( window.history, 'replaceState' );
 
-	sandbox.stub( fakeRouter, 'getPath' ).returns( '#/editor/0' );
+	sandbox.stub( fakeRouter, 'getPath' ).returns( '/editor/0' );
 	const singleton = OverlayManager.getSingleton();
 	assert.true( singleton instanceof OverlayManager, 'singleton exists' );
 	assert.strictEqual( spy.calledOnce, true,
 		'If a page is loaded with a hash fragment a new entry is placed before it to allow the user to go back.' );
+} );
+
+QUnit.test( '#getSingleton (section hash present)', ( assert ) => {
+	const replaceSpy = sandbox.spy( window.history, 'replaceState' );
+	const pushSpy = sandbox.spy( window.history, 'pushState' );
+
+	sandbox.stub( fakeRouter, 'getPath' ).returns( 'Some_section' );
+	OverlayManager.getSingleton();
+	assert.strictEqual( replaceSpy.called || pushSpy.called, false,
+		'A hash that is not an overlay route adds no history entry.' );
 } );
 
 QUnit.test( '#getSingleton (hash present and overlay managed)', ( assert ) => {
@@ -75,7 +85,7 @@ QUnit.test( '#getSingleton (hash present and overlay managed)', ( assert ) => {
 	window.history.replaceState( OverlayManager.test.MANAGED_STATE, null, window.location.href );
 	const spy = sandbox.spy( window.history, 'replaceState' );
 
-	sandbox.stub( fakeRouter, 'getPath' ).returns( '#/editor/0' );
+	sandbox.stub( fakeRouter, 'getPath' ).returns( '/editor/0' );
 	OverlayManager.getSingleton();
 	assert.strictEqual( spy.calledOnce, false,
 		'If the history entry was added/removed by overlay manager, no URI correct occurs.' );

@@ -364,7 +364,9 @@ class OverlayManager {
 			// another page or browser bookmark), generate an extra history entry to allow closing the
 			// overlay without leaving the page (see T201852). Put our marker into the entry state so
 			// that we can detect it if the page is refreshed and do not generate another entry.
-			if ( hash && state !== MANAGED_STATE ) {
+			// Overlay routes start with '/'. Other hashes link to a section or comment, and an
+			// extra entry for them makes the user go back twice to leave the page.
+			if ( hash && hash.startsWith( '/' ) && state !== MANAGED_STATE ) {
 				// eslint-disable-next-line no-restricted-properties
 				window.history.replaceState( null, null, '#' );
 				// eslint-disable-next-line no-restricted-properties
