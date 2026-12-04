@@ -2,6 +2,7 @@
 
 namespace MobileFrontend\Transforms;
 
+use ExtMobileFrontend;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use Wikimedia\Parsoid\Core\DOMCompat;
@@ -66,7 +67,7 @@ class MoveLeadParagraphTransform implements IMobileTransform {
 	 * @return Element|null The first infobox
 	 */
 	private function identifyInfoboxElement( Element $section ): ?Element {
-		$infobox = DOMCompat::querySelector(
+		$infobox = ExtMobileFrontend::querySelector(
 			$section,
 			// Infoboxes are .infobox, and thumbnail images are .thumb, figure
 			'.infobox, .thumb, figure'
@@ -221,11 +222,12 @@ class MoveLeadParagraphTransform implements IMobileTransform {
 			'@phan-var Element $node';
 
 			// Remove any TemplateStyle tags, or coordinate wrappers...
-			$templateStyles = DOMCompat::querySelectorAll(
-				$node, 'style, span#coordinates'
-			);
-			foreach ( $templateStyles as $style ) {
-				$style->parentNode->removeChild( $style );
+			$selectors = [ 'style', 'span#coordinates' ];
+			foreach ( $selectors as $selector ) {
+				$templateStyles = DOMCompat::querySelectorAll( $node, $selector );
+				foreach ( $templateStyles as $style ) {
+					$style->parentNode->removeChild( $style );
+				}
 			}
 			// ...and check again for emptiness
 			if ( !$this->isNotEmptyNode( $node ) ) {

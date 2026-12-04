@@ -3,6 +3,7 @@
 namespace MobileFrontend\Transforms;
 
 use DOMException;
+use ExtMobileFrontend;
 use LogicException;
 use MediaWiki\Html\Html;
 use MediaWiki\ResourceLoader\ResourceLoader;
@@ -51,7 +52,7 @@ class MakeSectionsTransform implements IMobileTransform {
 		// a `<h1>` to `<h6>` node, or a `<div class="mw-heading">` node wrapping it.
 		// In the future `<div class="mw-heading">` will be required (T13555).
 		if ( DOMCompat::getClassList( $node )->contains( 'mw-heading' ) ) {
-			$node = DOMCompat::querySelector( $node, implode( ',', $this->topHeadingTags ) );
+			$node = ExtMobileFrontend::querySelector( $node, implode( ',', $this->topHeadingTags ) );
 			if ( !( $node instanceof Element ) ) {
 				return false;
 			}

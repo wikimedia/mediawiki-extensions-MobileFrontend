@@ -19,6 +19,9 @@ use Wikibase\Client\WikibaseClient;
 use Wikibase\DataModel\Entity\ItemId;
 use Wikibase\DataModel\Services\Lookup\TermLookupException;
 use Wikimedia\IPUtils;
+use Wikimedia\Parsoid\Core\DOMCompat;
+use Wikimedia\Parsoid\DOM\Element;
+use Wikimedia\Parsoid\DOM\Node;
 
 /**
  * Implements additional functions to use in MobileFrontend
@@ -246,5 +249,63 @@ class ExtMobileFrontend {
 		} catch ( TermLookupException ) {
 			return null;
 		}
+	}
+
+	/**
+	 * Wraps around DOMCompat::querySelector, but it splits up multiple selectors,
+	 * making it much more likely to bypass ZestInst::findInternal, which ends up
+	 * invoking ZestInst::sort, which, since PHP8.4 onward, sorts the nodes in
+	 * quadratic time.
+	 * Splitting out these selectors, however, means we may have multiple results
+	 * of which we also don't know the order and will now have to also sort ourselves
+	 * in the same way.
+	 * In this case, however, the upper bound is under control; instead of sorting
+	 * all matching elements, we're at most dealing with 1 per selector.
+	 * Note: the treewalk-fallback isn't exactly pretty either, but at least
+	 * outdated environments continue to work rather than getting inaccurate results.
+	 *
+	 * @param Element $node
+	 * @param string $selector
+	 * @return Element|null
+	 */
+	public static function querySelector( Element $node, string $selector ): ?Element {
+		$selectors = preg_split( '/\s*,\s*/', trim( $selector ) );
+
+		$matches = new SplObjectStorage();
+		foreach ( $selectors as $individualSelector ) {
+			$match = DOMCompat::querySelector( $node, $individualSelector );
+			if ( $match ) {
+				$matches->offsetSet( $match );
+			}
+		}
+
+		if ( method_exists( $node, 'compareDocumentPosition' ) ) {
+			// PHP 8.4+ has built-in position comparison
+			$ordered = iterator_to_array( $matches, false );
+			usort(
+				$ordered,
+				static fn ( $a, $b ) => $a->compareDocumentPosition( $b ) & Node::DOCUMENT_POSITION_PRECEDING ? 1 : -1,
+			);
+		} else {
+			// Older versions don't; we'll walk the $node subtree to put
+			// the matches in document order until all have been found
+			$ordered = [];
+			$current = $node->firstChild;
+			while ( $current && count( $ordered ) < count( $matches ) ) {
+				if ( $matches->offsetExists( $current ) ) {
+					$ordered[] = $current;
+				}
+				if ( $current->firstChild ) {
+					$current = $current->firstChild;
+					continue;
+				}
+				while ( $current !== $node && !$current->nextSibling ) {
+					$current = $current->parentNode;
+				}
+				$current = $current === $node ? null : $current->nextSibling;
+			}
+		}
+
+		return $ordered[0] ?? null;
 	}
 }
