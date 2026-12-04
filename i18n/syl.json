@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"এম আবু সাঈদ",
-			"ꠢꠣꠍꠘ ꠞꠣꠎꠣ"
+			"ꠢꠣꠍꠘ ꠞꠣꠎꠣ",
+			"Amirhusenjihed"
 		]
 	},
 	"abusefilter-edit-builder-vars-user-mobile": "ꠁꠐꠣ ꠘꠤꠞ꠆ꠗꠣꠞꠘ ꠇꠞꠦ ꠅꠟꠣꠘ ꠨ ꠄꠇꠎꠘ ꠛꠦꠛꠀꠞꠇꠞ꠆ꠞꠣꠄ ꠝꠥꠛꠣꠁꠟ ꠁꠘ꠆ꠐꠣꠞꠚꠦꠍꠞ ꠝꠣꠁꠗ꠆ꠗꠝꠦ ꠄꠒꠤꠐ ꠇꠞꠍꠂꠘ ꠇꠤ ꠘꠣ ($1) ⁕",
@@ -110,7 +111,7 @@
 	"mobile-frontend-settings-save": "ꠍꠦꠐꠤꠋꠍ ꠡꠋꠞꠇ꠆ꠇꠤꠔꠅ ꠅꠁꠍꠦ ⁕",
 	"mobile-frontend-terms-text": "ꠛꠦꠛꠀꠞꠧꠞ ꠘꠤꠅꠝ",
 	"mobile-frontend-view": "ꠝꠥꠛꠣꠁꠟꠅ ꠎꠦꠟꠣꠘ",
-	"mobile-frontend-view-desktop": "ꠒꠦꠇꠍ꠆ꠐꠙ",
+	"mobile-frontend-view-desktop": "ꠒꠦꠡ꠆ꠇꠐꠙ ꠜꠤꠃ",
 	"mobile-frontend-watchlist-a-z-empty-howto": "ꠀꠙꠘꠦ ꠅꠘꠇꠥ ꠇꠥꠘꠥ ꠙꠣꠔꠣ ꠈꠤꠀꠟ ꠞꠣꠈꠍꠂꠘ ꠘꠣ ⁕ ꠀꠙꠘꠣꠞ ꠈꠤꠀꠟꠞꠣꠈꠣꠞ ꠟꠤꠡ꠆ꠐꠤ ꠀꠙꠘꠣꠞꠦ ꠎꠦꠡꠛ ꠙꠣꠔꠣꠞ ꠙꠔꠤ ꠀꠉ꠆ꠞꠁ ꠨ ꠢꠤꠉꠥꠁꠘ ꠐ꠆ꠞꠦꠇ ꠇꠞꠔꠦ ꠡꠣꠁꠎ꠆ꠎ ꠇꠞꠦ ⁕ ꠙꠣꠔꠣ ꠈꠤꠀꠟ ꠇꠞꠔꠦ ꠁꠡ꠆ꠐꠣꠞ ꠀꠁꠇꠘꠅ ꠐꠦꠙ ꠇꠞꠂꠘ ⁕",
 	"mobile-frontend-watchlist-a-z-empty-howto-alt": "ꠁꠍꠐꠣꠞ ꠀꠁꠇꠘꠅ ꠇꠤꠟꠤꠇ ꠝꠣꠞꠂꠘ",
 	"mobile-frontend-watchlist-back-home": "ꠇꠞꠦꠖꠤ",
