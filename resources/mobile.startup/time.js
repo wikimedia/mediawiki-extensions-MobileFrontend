@@ -134,7 +134,12 @@ function getRegistrationMessage( ts, gender ) {
 
 	gender = gender || 'unknown';
 
-	const delta = getTimeAgoDelta( parseInt( ts, 10 ) );
+	const currentTimestamp = Math.round( Date.now() / 1000 );
+	const timestampDelta = currentTimestamp - parseInt( ts, 10 );
+	const delta = timeAgo( timestampDelta );
+	if ( delta.unit === 'years' ) {
+		delta.value = Math.floor( timestampDelta / limits[ limits.length - 1 ] );
+	}
 	if ( isNow( delta ) ) {
 		args.push( 'mobile-frontend-joined-just-now', gender );
 	} else {

@@ -1,6 +1,27 @@
-const time = require( '../../../resources/mobile.startup/time' );
+let time;
+const
+	dom = require( '../utils/dom' ),
+	mwSetup = require( '../utils/mw' ),
+	jQuery = require( '../utils/jQuery' ),
+	oo = require( '../utils/oo' ),
+	sinon = require( 'sinon' );
 
-QUnit.module( 'MobileFrontend time.js' );
+/** @type {sinon.SinonSandbox} */ let sandbox;
+
+QUnit.module( 'MobileFrontend time.js', {
+	beforeEach: function () {
+		sandbox = sinon.createSandbox();
+		dom.setUp( sandbox, global );
+		mwSetup.setUp( sandbox, global );
+		jQuery.setUp( sandbox, global );
+		oo.setUp( sandbox, global );
+		time = require( '../../../resources/mobile.startup/time' );
+	},
+	afterEach: function () {
+		jQuery.tearDown();
+		sandbox.restore();
+	}
+} );
 
 QUnit.test( 'timeAgo()', ( assert ) => {
 	assert.propEqual( time.timeAgo( 40 ), {
@@ -35,4 +56,21 @@ QUnit.test( 'timeAgo()', ( assert ) => {
 		value: 3,
 		unit: 'years'
 	} );
+} );
+
+QUnit.test( 'getRegistrationMessage() rounds down years', ( assert ) => {
+	const nowMs = 1700000000 * 1000;
+	const onePointEightYearsAgo = Math.floor( 1700000000 - ( 1.8 * 31536000 ) );
+	sandbox.useFakeTimers( nowMs );
+	const messageStub = sandbox.stub( global.mw, 'message' ).returns( {
+		parse: () => 'Joined 1 year ago'
+	} );
+	sandbox.stub( global.mw.language, 'convertNumber' ).callsFake( ( n ) => String( n ) );
+
+	time.getRegistrationMessage( String( onePointEightYearsAgo ), 'unknown' );
+
+	assert.strictEqual(
+		messageStub.calledWithExactly( 'mobile-frontend-joined-years', 'unknown', '1' ),
+		true
+	);
 } );
