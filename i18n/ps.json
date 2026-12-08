@@ -6,6 +6,7 @@
 			"Amjad Khan",
 			"Baloch Khan",
 			"SaldırganSincap",
+			"باران",
 			"شاه زمان پټان",
 			"عثمان خان شاہ"
 		]
@@ -75,7 +76,7 @@
 	"mobile-frontend-editor-loading": "سمونگر بارېږي...",
 	"mobile-frontend-editor-loadingtooslow": "ورو اړيکه؟",
 	"mobile-frontend-editor-loadbasiceditor": "سرچينې سمونگر چارنول",
-	"mobile-frontend-editor-toload": "سمونگر به اوس بار شي. که له څو ثانيو وروسته هم دا پيغام گورئ، مهرباني وکړئ [$1 مخ تازه کړئ].",
+	"mobile-frontend-editor-toload": "سمونگر به اوس بار شي. که له څو ثانيو وروسته هم دا پيغام گورئ، مهرباني وکړئ پرځای يې [$1 بنسټيز سمونگر وکاروئ].",
 	"mf-expand-sections-description": "د منځپانگيزو مخونو برخې تل په تلواله بڼه غځول.",
 	"mf-expand-sections-name": "ټولې برخې غځول",
 	"mf-expand-sections-0-label": "په تلواله بڼه پرځول",
