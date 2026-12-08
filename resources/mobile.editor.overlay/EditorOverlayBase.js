@@ -674,7 +674,7 @@ class EditorOverlayBase extends Overlay {
 				.append( $( '<span>' ).text( mw.msg( 'mobile-frontend-editor-anonwarning-separator' ) ) );
 
 		if ( options.readOnly ) {
-			return $( '<div>' ).addClass( 'anonwarning anonwarning--readonly' ).append(
+			const $readOnlyWarning = $( '<div>' ).addClass( 'anonwarning anonwarning--readonly' ).append(
 				$( '<div>' ).addClass( 'actions' ).append( [
 					$( '<p>' )
 						.addClass( 'readonly-title' )
@@ -702,6 +702,7 @@ class EditorOverlayBase extends Overlay {
 					} ).$el
 				] )
 			);
+			return this.logAnonWarning( $readOnlyWarning, 'anonwarning-readonly' );
 		}
 
 		const $topDescription = $( '<p>' ).addClass( 'description' )
@@ -742,7 +743,39 @@ class EditorOverlayBase extends Overlay {
 					)
 			] );
 
-		return $( '<div>' ).addClass( 'anonwarning' ).append( $actions );
+		return this.logAnonWarning(
+			$( '<div>' ).addClass( 'anonwarning' ).append( $actions ),
+			'anonwarning'
+		);
+	}
+
+	/**
+	 * Log the display of the anonymous editing warning and the clicks on its buttons.
+	 *
+	 * @private
+	 * @param {jQuery} $warning
+	 * @param {string} feature Name of the feature in VisualEditorFeatureUse
+	 * @return {jQuery} The same warning
+	 */
+	logAnonWarning( $warning, feature ) {
+		this.logFeatureUse( {
+			feature,
+			action: 'show'
+		} );
+		const actionsBySelector = {
+			'.signup': 'signup',
+			'.login': 'login',
+			'.anonymous': 'continue'
+		};
+		for ( const [ selector, action ] of Object.entries( actionsBySelector ) ) {
+			$warning.on( 'click', selector, () => {
+				this.logFeatureUse( {
+					feature,
+					action
+				} );
+			} );
+		}
+		return $warning;
 	}
 
 	/**

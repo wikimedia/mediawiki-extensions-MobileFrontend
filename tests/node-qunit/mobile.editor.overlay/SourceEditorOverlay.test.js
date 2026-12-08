@@ -187,6 +187,41 @@ QUnit.test( '#initialize, as anonymous', ( assert ) => {
 		} );
 } );
 
+QUnit.test.each( '#initialize, as anonymous, logs the warning',
+	{
+		'can edit': { readOnly: false, feature: 'anonwarning' },
+		'read-only': { readOnly: true, feature: 'anonwarning-readonly' }
+	},
+	( assert, { readOnly, feature } ) => {
+		const logFeatureUseStub = sandbox.stub( SourceEditorOverlay.prototype, 'logFeatureUse' );
+		const editorOverlay = new SourceEditorOverlay( {
+			title: 'Main_page',
+			isAnon: true,
+			readOnly
+		} );
+
+		return editorOverlay.getLoadingPromise().then( () => {
+			assert.deepEqual(
+				logFeatureUseStub.args,
+				[ [ { feature, action: 'show' } ] ],
+				'Showing the warning is logged.'
+			);
+			logFeatureUseStub.resetHistory();
+			[ '.signup', '.login', '.anonymous' ].forEach( ( selector ) => {
+				editorOverlay.$anonWarning.find( selector ).trigger( 'click' );
+			} );
+			assert.deepEqual(
+				logFeatureUseStub.args,
+				[
+					[ { feature, action: 'signup' } ],
+					[ { feature, action: 'login' } ],
+					[ { feature, action: 'continue' } ]
+				],
+				'Each button click is logged.'
+			);
+		} );
+	} );
+
 QUnit.test( '#initialize, as anonymous with returnToApp', ( assert ) => {
 	const editorOverlay = new SourceEditorOverlay( {
 		title: 'Main_page',
