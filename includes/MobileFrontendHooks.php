@@ -966,18 +966,7 @@ class MobileFrontendHooks implements
 			return false;
 		}
 
-		if ( $this->gadgetRepo ) {
-			$match = array_search( $gadgetName, $this->gadgetRepo->getGadgetIds(), true );
-			if ( $match !== false ) {
-				try {
-					return $this->gadgetRepo->getGadget( $gadgetName )
-						->isEnabled( $user );
-				} catch ( \InvalidArgumentException ) {
-					return false;
-				}
-			}
-		}
-		return false;
+		return $this->gadgetRepo?->getGadgetById( $gadgetName )?->isEnabled( $user ) ?? false;
 	}
 
 	/**
