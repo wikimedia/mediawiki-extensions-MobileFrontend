@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-parse-param-mobileformat": "Retorna el rexułtato de l’anałixi in un formato adato ai dispoxitivi mòbiłi.",
+	"apihelp-parse-param-noimages": "Desàtiva łe imàjini inte’l rexułtato par dispoxitivi mòbiłi.",
+	"apihelp-parse-param-mainpage": "Àpłega łe trasformasion par dispoxitivi mòbiłi a ła pàjina prinsipałe.",
+	"apihelp-webapp-manifest-summary": "Retorna un manifesto de na aplicasion web."
+}
