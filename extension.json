@@ -115,7 +115,8 @@
 			],
 			"skinStyles": {
 				"minerva": [
-					"resources/mobile.init/editor/fakeToolbar.less"
+					"resources/mobile.init/editor/fakeToolbar.less",
+					"resources/mobile.init/editor/LoadingOverlay.less"
 				]
 			},
 			"packageFiles": [
@@ -229,7 +230,6 @@
 				"resources/mobile.startup/references/ReferencesGateway.js",
 				"resources/mobile.startup/references/ReferencesHtmlScraperGateway.js",
 				"resources/mobile.startup/references/references.js",
-				"resources/mobile.startup/showOnPageReload.js",
 				"resources/mobile.startup/time.js",
 				"resources/mobile.startup/util.js"
 			]
@@ -408,7 +408,8 @@
 				"mobile.startup"
 			],
 			"packageFiles": [
-				"resources/mobile.special.mobileoptions.scripts.js",
+				"resources/mobile.special.mobileoptions.scripts/index.js",
+				"resources/mobile.special.mobileoptions.scripts/showOnPageReload.js",
 				"resources/lib/mediawiki.skins.clientpreferences/clientPreferences.js"
 			],
 			"messages": [

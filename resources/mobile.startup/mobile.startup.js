@@ -6,7 +6,6 @@ const CtaDrawer = require( './CtaDrawer.js' );
 const Browser = require( './Browser.js' );
 const icons = require( './icons.js' );
 const PageHTMLParser = require( './PageHTMLParser.js' );
-const { showOnPageReload } = require( './showOnPageReload.js' );
 const OverlayManager = require( './OverlayManager.js' );
 const View = require( './View.js' );
 const Overlay = require( './Overlay.js' );
@@ -144,13 +143,5 @@ module.exports = {
 	/**
 	 * Internal. Only for use in MobileFrontend.
 	 */
-	getBrowser: () => Browser.getSingleton(),
-	/**
-	 * Show a notification on page reload, internal for Minerva
-	 *
-	 * @memberof module:mobile.startup
-	 * @param {string} msg
-	 * @return {jQuery.Deferred}
-	 */
-	notifyOnPageReload: ( msg ) => showOnPageReload( msg )
+	getBrowser: () => Browser.getSingleton()
 };

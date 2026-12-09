@@ -1,7 +1,6 @@
 /* global $ */
 /* See T354224 for information on the @wikimedia/mediawiki.skins.clientpreferences module. */
-const clientPrefs = require( './lib/mediawiki.skins.clientpreferences/clientPreferences.js' ),
-	notifyOnPageReload = require( 'mobile.startup' ).notifyOnPageReload,
+const clientPrefs = require( '../lib/mediawiki.skins.clientpreferences/clientPreferences.js' ),
 	EXPAND_SECTIONS_KEY = 'mf-expand-sections',
 	WP25_EASTER_EGGS_KEY = 'wp25eastereggs-enable',
 	msg = mw.msg,
@@ -13,6 +12,7 @@ const clientPrefs = require( './lib/mediawiki.skins.clientpreferences/clientPref
 	// e.g. via a ResourceLoader packageFiles virtual config.json file,
 	// but it's currently hard-coded.
 	FONT_SIZE_KEY = 'mf-font-size';
+const { showOnPageReload } = require( './showOnPageReload.js' );
 
 /**
  * Notifies the user that settings were asynchronously saved.
@@ -22,7 +22,7 @@ const clientPrefs = require( './lib/mediawiki.skins.clientpreferences/clientPref
  */
 function notify( isPending ) {
 	if ( isPending ) {
-		notifyOnPageReload( msg( 'mobile-frontend-settings-save' ) );
+		showOnPageReload( msg( 'mobile-frontend-settings-save' ) );
 	} else {
 		mw.notify( msg( 'mobile-frontend-settings-save' ) );
 	}

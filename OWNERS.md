@@ -151,10 +151,10 @@ Provides client side settings and user preference setting.
 
 * Since: Sept 2025
 * Files:
-  - /resources/mobile.special.mobileoptions.scripts.js
   - /tests/node-qunit/mobile.special.mobileoptions.test.js
   - /includes/specials/SpecialMobileOptions.php
 * Folders:
+* - /resources/mobile.special.mobileoptions.scripts
   - /resources/lib/mediawiki.skins.clientpreferences
   - /resources/mobile.special.mobileoptions.styles
 * Contact: [Reader Experience][4]
