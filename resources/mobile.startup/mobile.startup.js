@@ -130,17 +130,6 @@ module.exports = {
 	// Internal for use inside Echo, GrowthExperiments only.
 	promisedView,
 	/**
-	 * Loads all images on the page, stable to call.
-	 *
-	 * @memberof module:mobile.startup
-	 * @return {jQuery.Deferred}
-	 */
-	loadAllImagesInPage: () => {
-		mw.log.deprecated(
-			'[1.47.0] deprecated. Please rewrite loading attribute of all images in page'
-		);
-	},
-	/**
 	 * Internal. Only for use in MobileFrontend.
 	 */
 	getBrowser: () => Browser.getSingleton()
