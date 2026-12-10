@@ -36,6 +36,7 @@ use MediaWiki\Page\Hook\ArticleParserOptionsHook;
 use MediaWiki\Page\Hook\BeforeDisplayNoArticleTextHook;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Parser\ParserOutput;
+use MediaWiki\Parser\ParserOutputFlags;
 use MediaWiki\Preferences\Hook\GetPreferencesHook;
 use MediaWiki\RecentChanges\Hook\RecentChange_saveHook;
 use MediaWiki\RecentChanges\RecentChange;
@@ -747,8 +748,8 @@ class MobileFrontendHooks implements
 		}
 
 		if ( $displayMobileView ) {
-			// Adds inline script to allow opening of sections while JS is still loading
-			if ( $this->shouldUseParsoid( $out->getTitle() ) ) {
+			// Adds inline script to allow opening of sections while JS is still loading.
+			if ( $out->getMetadata()->getOutputFlag( ParserOutputFlags::USE_PARSOID ) ) {
 				// Append so this runs after any copy embedded in HTML from MobileFrontendContentProvider.
 				$out->addHTML( self::interimTogglingSupportForParsoid() );
 			} else {
