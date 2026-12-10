@@ -5,6 +5,7 @@ use MediaWiki\Html\TemplateParser;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Parser\ParserOutputFlags;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
@@ -98,12 +99,10 @@ class ExtMobileFrontend {
 		$action = $context->getRequest()->getText( 'action', 'view' );
 		$isView = $action === 'view' || ApiParseExtender::isParseAction( $action );
 
-		$shouldUseParsoid = false;
-		if ( ExtensionRegistry::getInstance()->isLoaded( 'ParserMigration' ) ) {
-			$oracle = MediaWikiServices::getInstance()->getService( 'ParserMigration.Oracle' );
-			$shouldUseParsoid =
-				$oracle->shouldUseParsoid( $context->getUser(), $context->getRequest(), $title );
-		}
+		// Parsoid HTML is already wrapped in <section> elements, so the legacy
+		// MakeSectionsTransform doesn't need to run on it.
+		$outputPage = $out instanceof OutputPage ? $out : $out->getOutput();
+		$isParsoidContent = $outputPage->getMetadata()->getOutputFlag( ParserOutputFlags::USE_PARSOID );
 
 		$enableSections = (
 			// Don't collapse sections e.g. on JS pages
@@ -113,7 +112,7 @@ class ExtMobileFrontend {
 			&& !in_array( $ns, $config->get( 'MFNamespacesWithoutCollapsibleSections' ) )
 			// And not when what's shown is not actually article text
 			&& $isView
-			&& !$shouldUseParsoid
+			&& !$isParsoidContent
 		);
 
 		$formatter = new MobileFormatter( $html );
