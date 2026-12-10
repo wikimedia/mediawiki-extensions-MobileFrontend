@@ -401,31 +401,23 @@ class MobileFrontendHooksTest extends MediaWikiIntegrationTestCase {
 
 	public static function provideArticleParserOptions() {
 		return [
-			'desktop, no parsoid' => [ false, false, NS_MAIN, false ],
-			'desktop, parsoid enabled' => [ false, true, NS_MAIN, false ],
-			'mobile, no parsoid' => [ true, false, NS_MAIN, false ],
-			'mobile, parsoid, main namespace' => [ true, true, NS_MAIN, true ],
-			'mobile, parsoid, file namespace' => [ true, true, NS_FILE, false ],
-			'mobile, parsoid, category namespace' => [ true, true, NS_CATEGORY, false ],
-			'mobile, parsoid, media namespace' => [ true, true, NS_MEDIA, false ],
+			'desktop, main namespace' => [ false, NS_MAIN, false ],
+			'mobile, main namespace' => [ true, NS_MAIN, true ],
+			'mobile, file namespace' => [ true, NS_FILE, false ],
+			'mobile, category namespace' => [ true, NS_CATEGORY, false ],
+			'mobile, media namespace' => [ true, NS_MEDIA, false ],
 		];
 	}
 
 	/**
+	 * Collapsible sections are requested in mobile view whatever parser will be
+	 * used, so that wikis enabling Parsoid with $wgUseParsoidParser rather than
+	 * ParserMigration get them too (T447091).
+	 *
 	 * @dataProvider provideArticleParserOptions
 	 */
-	public function testArticleParserOptions( bool $isMobile, bool $isParsoid, int $namespace, bool $expected ) {
-		// this section of the code depends on the ParserMigration extension being loaded
-		$this->markTestSkippedIfExtensionNotLoaded( 'ParserMigration' );
-
+	public function testArticleParserOptions( bool $isMobile, int $namespace, bool $expected ) {
 		MobileContext::singleton()->setForceMobileView( $isMobile );
-		// Oracle::isParsoidDefaultFor() reads a separate config key for mobile
-		// versus desktop views, so the override must target whichever one it
-		// will actually consult.
-		$this->overrideConfigValue(
-			$isMobile ? 'ParserMigrationEnableParsoidMobileArticlePages' : 'ParserMigrationEnableParsoidArticlePages',
-			$isParsoid
-		);
 
 		// Create a title in the specified namespace
 		$title = $namespace === NS_MAIN
