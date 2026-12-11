@@ -64,6 +64,7 @@ QUnit.test( '#spinner(props)', ( assert ) => {
 	} );
 	assert.propEqual( spy.getCall( 0 ).args[ 0 ], {
 		tagName: 'span',
+		base: 'cdx-progress-indicator__indicator',
 		foo: 'will be passed down',
 		additionalClassNames: 'will-not-be-ignored',
 		icon: 'spinner',
@@ -77,6 +78,7 @@ QUnit.test( '#spinner()', ( assert ) => {
 	} );
 	assert.propEqual( spy.getCall( 0 ).args[ 0 ], {
 		tagName: 'span',
+		base: 'cdx-progress-indicator__indicator',
 		foo: 'will be passed down',
 		additionalClassNames: 'spinner loading',
 		icon: 'spinner',

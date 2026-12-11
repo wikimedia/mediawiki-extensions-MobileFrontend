@@ -57,6 +57,7 @@ const icons = {
 
 		const spinner = new icons.IconButton( Object.assign( {
 			tagName: 'span',
+			base: 'cdx-progress-indicator__indicator',
 			icon: 'spinner',
 			label: mw.msg( 'mobile-frontend-loading-message' )
 		}, props ) );
@@ -64,7 +65,7 @@ const icons = {
 		// Update the element to not use button classes or attributes
 		spinner.$el.removeClass();
 		// eslint-disable-next-line mediawiki/class-doc
-		spinner.$el.addClass( props.additionalClassNames );
+		spinner.$el.addClass( [ 'cdx-progress-indicator', props.additionalClassNames ] );
 		spinner.$el.attr( 'type', '' );
 		if ( spinner.options.isIconOnly ) {
 			spinner.$el.addClass( 'mf-spinner-icon-element' );

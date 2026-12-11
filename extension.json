@@ -151,6 +151,7 @@
 				"CdxButton",
 				"CdxIcon",
 				"CdxMessage",
+				"CdxProgressIndicator",
 				"CdxTextInput"
 			]
 		},
