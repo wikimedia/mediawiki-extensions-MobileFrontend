@@ -70,7 +70,7 @@
 	"mobile-frontend-editor-loading": "Го вчитувам уредникот...",
 	"mobile-frontend-editor-loadingtooslow": "Бавна врска?",
 	"mobile-frontend-editor-loadbasiceditor": "Префрли на изворниот уредник",
-	"mobile-frontend-editor-toload": "Уредникот сега ќе се вчита. Ако поракава не се изгуби за неколку секунди, тогаш [$1 превчитајте ја страницата].",
+	"mobile-frontend-editor-toload": "Уредникот сега ќе се вчита. Ако поракава не се изгуби за неколку секунди, наместо тоа [$1 користете го основниот уредувач].",
 	"mf-expand-sections-description": "Секогаш расклопувај ги одделите на содржинските страници по основно.",
 	"mf-expand-sections-name": "Расклопувај ги сите делови",
 	"mf-expand-sections-0-label": "Склопено по основно",
