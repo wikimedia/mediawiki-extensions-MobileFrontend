@@ -53,13 +53,10 @@ into articles; and modifications to user pages.
   - /includes/ExtMobileFrontend.php
   - /includes/MobileFormatter.php
   - /includes/templates/UserPageCta.mustache
-  - /resources/dist/mobile.config.js
   - /resources/dist/mobile.init.js
   - /src/mobile.init/Toggler.js
   - /tests/node-qunit/mobile.init/Toggler.test.js
   - /tests/node-qunit/mobile.init/sectionCollapsing.test.js
-  - /tests/node-qunit/mobile.startup/Toggler.test.js
-  - /tests/node-qunit/mobile.startup/sectionCollapsing.test.js
   - /tests/phpunit/integration/MobileContextTest.php
   - /tests/phpunit/integration/MobileFormatterTest.php
   - /tests/phpunit/integration/api/ApiParseExtenderTest.php
@@ -70,7 +67,6 @@ into articles; and modifications to user pages.
   - /src/mobile.init/sectionCollapsing.js
   - /src/mobile.init/toggling.js
   - /resources/mobile.init.styles/main.less
-  - /tests/phpunit/unit/MobileFormatterUnitTest.php
 * Folders:
   - /includes/Transforms
   - /resources/mobile.quickFacts
@@ -84,7 +80,7 @@ into articles; and modifications to user pages.
 Disables MediaWiki:Common.js from running on mobile site.
 
 * Since: Sept 2025
-* Files:
+* Folders:
   - /includes/ResourceLoaderModules
   - /tests/phpunit/integration/rlmodules
 * Contact: [Reader Growth][1]
@@ -95,8 +91,6 @@ Disables MediaWiki:Common.js from running on mobile site.
 Provides an advanced mode for logged in users and encourages logged in users to use.
 
 * Since: Sept 2025
-* Files:
-  - /resources/mobile.startup/amcOutreach/amcOutreachDrawer.less
 * Folders:
   - /includes/Amc
   - /src/mobile.startup/amcOutreach
@@ -121,7 +115,6 @@ MediaWiki core.
 * Since: Sept 2025
 * Files:
   - /resources/dist/mobile.common.js
-  - /resources/dist/mobile.config.js
   - /resources/dist/mobile.startup.js
   - /resources/dist/mobile.startup.runtime.js
   - /resources/mobile.startup/exports.js
@@ -133,7 +126,6 @@ MediaWiki core.
   - /src/mobile.startup/Drawer.js
   - /src/mobile.startup/Icon.js
   - /src/mobile.startup/IconButton.js
-  - /src/mobile.startup/MessageBox.js
   - /src/mobile.startup/Overlay.js
   - /src/mobile.startup/OverlayManager.js
   - /src/mobile.startup/Page.js
@@ -164,7 +156,6 @@ MediaWiki core.
   - /tests/node-qunit/mobile.startup/PageHTMLParser.test.js
   - /tests/node-qunit/mobile.startup/View.test.js
   - /tests/node-qunit/mobile.startup/icons.test.js
-  - /tests/node-qunit/mobile.startup/moduleLoader.test.js
   - /tests/node-qunit/mobile.startup/promisedView.test.js
   - /tests/node-qunit/mobile.startup/time.test.js
   - /tests/node-qunit/mobile.startup/util.test.js
