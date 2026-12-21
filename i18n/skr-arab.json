@@ -135,6 +135,8 @@
 	"mobile-frontend-user-page-desired-action": "ایہ ورقہ $1 کوں بݨاوݨا تے ترمیم کرݨا چاہیدا ہے",
 	"mobile-frontend-user-page-create-owner-page-link-label": "آپݨاں آپ بݨاؤ",
 	"mobile-frontend-user-page-create-user-page-link-label": "$1 ناں دا ورقہ بݨاؤ",
+	"mobile.css": "/* اتھاں آلی ساری CSS موبائل سائٹ دے ورتن آلیاں کیتے لوڈ تھیسی */",
+	"mobile.js": "/* اتھاں آلی ساری جاوا اسکرپٹ موبائل سائٹ دے ورتن آلیاں کیتے لوڈ تھیسی */",
 	"tag-mobile_edit": "موبائیل توں لکھائی",
 	"tag-mobile_edit-description": "موبائل (ویب یا ایپ) کنوں کیتی ڳئی ترمیم",
 	"tag-advanced_mobile_edit": "اعلیٰ موبائل ترمیم",

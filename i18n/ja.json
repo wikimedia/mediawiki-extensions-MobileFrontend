@@ -105,7 +105,7 @@
 	"mobile-frontend-editor-loading": "エディタの読み込み中...",
 	"mobile-frontend-editor-loadingtooslow": "接続が遅いですか？",
 	"mobile-frontend-editor-loadbasiceditor": "ソースエディターに切り替える",
-	"mobile-frontend-editor-toload": "エディターを読み込んでいます。このメッセージが引き続き表示される場合、[$1 ページを更新]してください。",
+	"mobile-frontend-editor-toload": "エディターを読み込んでいます。このメッセージが数秒経っても表示される場合は、代わりに[$1 基本エディターを使用]してください。",
 	"mf-expand-sections-description": "未設定状態ではコンテンツページの節を常に展開する。",
 	"mf-expand-sections-name": "すべての節を展開",
 	"mf-expand-sections-0-label": "既定で折りたたむ",
