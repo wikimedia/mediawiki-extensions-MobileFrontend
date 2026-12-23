@@ -24,17 +24,8 @@ QUnit.module( 'MobileFrontend: Overlay.js', {
 		// jsdom will throw "Not implemented" errors if we don't stub
 		// window.scrollTo
 		sandbox.stub( global.window, 'scrollTo' );
-
-		// Create a dummy mw-mf-viewport if none exists
-		if ( !util.getDocument().find( '#mw-mf-viewport' ).length ) {
-			this.$viewport = util.parseHTML( '<div>' ).attr( 'id', 'mw-mf-viewport' ).appendTo( 'body' );
-		}
 	},
 	afterEach: function () {
-		if ( this.$viewport ) {
-			this.$viewport.remove();
-		}
-
 		jQuery.tearDown();
 		sandbox.restore();
 	}
