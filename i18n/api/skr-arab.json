@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-parse-param-mobileformat": "پارس آؤٹ پٹ موبائل آلیاں کیتے موزوں فارمیٹ وچ واپس کرو۔",
+	"apihelp-parse-param-noimages": "موبائل آؤٹ پٹ وچ تصویراں غیر فعال کرو۔",
+	"apihelp-parse-param-mainpage": "موبائل مرکزی صفحہ تبدیلیاں لاگو کرو۔",
+	"apihelp-webapp-manifest-summary": "ویب ایپ مینی فیسٹ واپس کریندے۔"
+}
