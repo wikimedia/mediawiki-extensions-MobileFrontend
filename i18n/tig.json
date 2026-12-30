@@ -3,7 +3,8 @@
 		"authors": [
 			"Bbeshir",
 			"IdrisSeid",
-			"Kassala"
+			"Kassala",
+			"Hdad Tigre"
 		]
 	},
 	"mobile-frontend-copyright": "ሕቡር የሀላ ምን ገብእ፡ ለጽበጥ ዲብ ሐንቴ $1 ልትርከብ።",
@@ -32,7 +33,7 @@
 	"mobile-frontend-privacy-link-text": "ስትረት",
 	"mobile-frontend-terms-text": "ሽሩጥ መትነፋዕ",
 	"mobile-frontend-view": "ረአየት ሞባይል",
-	"mobile-frontend-view-desktop": "ዴስክቶፕ",
+	"mobile-frontend-view-desktop": "አርአዮት ስጥሕ መክተብ",
 	"mobile-frontend-watchlist-cta-button-login": "እተው",
 	"mobile-frontend-loading-message": "ጸዕን ህላ...",
 	"mobile-frontend-mobile-option-amc-learn-more": "ዝያዳ ተዓለም"
