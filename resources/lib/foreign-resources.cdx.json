@@ -1,0 +1,33 @@
+{
+	"$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+	"bomFormat": "CycloneDX",
+	"specVersion": "1.6",
+	"serialNumber": "urn:uuid:9c453f65-a0b1-42aa-a01f-779a3013392d",
+	"version": 1,
+	"components": [
+		{
+			"type": "library",
+			"name": "mediawiki.skins.clientpreferences",
+			"version": "1.4.0",
+			"licenses": [
+				{
+					"license": {
+						"id": "GPL-2.0-or-later"
+					}
+				}
+			],
+			"purl": "pkg:npm/%40wikimedia/mediawiki.skins.clientpreferences@1.4.0",
+			"authors": [
+				{
+					"name": "Wikimedia Foundation"
+				}
+			],
+			"externalReferences": [
+				{
+					"url": "https://www.npmjs.com/package/@wikimedia/mediawiki.skins.clientpreferences",
+					"type": "website"
+				}
+			]
+		}
+	]
+}
